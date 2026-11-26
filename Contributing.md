@@ -54,3 +54,98 @@ git push origin feat/minha-feature
 ## Padrões de Código
 
 ### Commits (Conventional Commits)
+
+<type>(<scope>): <descrição>
+
+[body opcional]
+
+[footer opcional]
+
+
+**Types**: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`
+
+**Exemplos**:
+
+feat(cli): adiciona comando sync-conflicts
+fix(crypto): corrige geração de chave Fernet
+docs(usage): adiciona exemplos de backup
+test(repositories): adiciona testes para EnvVarRepository
+refactor(core): extrai PathService de cli.py
+chore(deps): atualiza dependências
+
+
+### Estilo de Código
+- **Python 3.10+** (match-case, union types `|`)
+- **Type hints** obrigatórios em funções públicas
+- **Docstrings** Google style para funções públicas
+- **Rich** para output (tables, panels, progress)
+- **Questionary** para prompts interativos
+- **Pydantic** para validação de config/models
+
+### Estrutura de Testes
+```python
+# tests/test_novo_modulo.py
+import pytest
+from pathpilot.novo_modulo import NovaClasse
+
+class TestNovaClasse:
+    def test_metodo_basico(self, mock_db):
+        # Arrange
+        service = NovaClasse()
+        
+        # Act
+        result = service.metodo()
+        
+        # Assert
+        assert result == esperado
+```
+
+**Fixtures disponíveis** (`conftest.py`):
+- `mock_db` — Banco SQLite temporário com migrações aplicadas
+- `temp_db_path` — Path temporário para arquivo .db
+- `sample_paths` / `sample_env_vars` — Dados de exemplo
+
+---
+
+## CI/CD Pipeline (GitHub Actions)
+
+```yaml
+# .github/workflows/ci.yml
+# - Lint: ruff check + format
+# - Type check: mypy
+# - Tests: pytest com coverage
+# - Build: verifica se package instala
+```
+
+**PR Requirements**:
+- ✅ Todos os checks passam
+- ✅ Coverage não diminui
+- ✅ Pelo menos 1 approval
+- ✅ Branch atualizada com main
+
+---
+
+## Release Process
+
+```bash
+# 1. Atualizar versão em pyproject.toml
+# 2. Atualizar CHANGELOG.md
+# 3. Commit: "chore: release v1.2.0"
+# 4. Tag: git tag v1.2.0
+# 5. Push: git push origin main --tags
+# 6. GitHub Actions publica no PyPI (se configurado)
+# 7. Criar Release no GitHub com notas
+```
+
+---
+
+## Code of Conduct
+
+Seja respeitoso, inclusivo e construtivo. Reporte comportamento inadequado para o mantenedor.
+
+---
+
+## Dúvidas?
+
+- Abra uma [Issue](https://github.com/EnzoVieira3012/PathPilot/issues) com label `question`
+- Inicie uma [Discussion](https://github.com/EnzoVieira3012/PathPilot/discussions)
