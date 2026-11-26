@@ -55,4 +55,47 @@ cp .env.example .env
 PATHPILOT_DB_PATH=C:\Users\<USER>\.pathpilot\pathpilot.db
 
 # Chave Fernet (OBRIGATÓRIA para env vars criptografadas)
-#
+# Gere com: pathpilot crypto-keygen
+PATHPILOT_FERNET_KEY=
+
+# Chave HMAC (mínimo 32 chars) - para integridade de logs
+PATHPILOT_HMAC_KEY=sua-chave-hmac-32-chars-minimo
+
+# Configurações opcionais
+PATHPILOT_DEFAULT_SCOPE=user
+PATHPILOT_AUTO_BACKUP=false
+PATHPILOT_CONFIRM_DESTRUCTIVE=true
+PATHPILOT_THEME=default
+PATHPILOT_SHOW_PROGRESS=true
+PATHPILOT_USE_EMOJI=true
+```
+
+### 3. Verificar Instalação
+```bash
+pathpilot --help
+pathpilot db-stats
+pathpilot migrate --status
+```
+
+---
+
+## Requisitos do Sistema
+
+- **Python**: 3.10+
+- **OS**: Windows 10/11 (foco principal), Linux/macOS (parcial)
+- **Permissões**: Administrador para escopo `system`
+
+---
+
+## Desinstalação
+
+```bash
+# pipx
+pipx uninstall pathpilot
+
+# pip
+pip uninstall pathpilot
+
+# Remover dados (opcional)
+rm -rf %USERPROFILE%\.pathpilot
+```
